@@ -1,0 +1,105 @@
+:root:has(.composer[open]) { overflow: hidden }
+.composer {
+  margin: auto; padding: 0; color: var(--ink); background: white;
+  width: min(560px, 96vw); max-width: none; max-height: calc(100dvh - 32px);
+  border: 1px solid var(--line); border-radius: 22px; overflow: hidden;
+  box-shadow: 0 20px 75px #1e315621, 0 5px 15px #1e315608;
+  line-height: 1.45; overflow-wrap: anywhere;
+}
+.composer::backdrop {
+  background: linear-gradient(132deg, #d6ebf8ed, #e0eaf6f5 75%, #ffeaded9);
+  backdrop-filter: blur(12px);
+}
+.composer[open], .composer form, .composer-fields { display: flex; flex-direction: column }
+.composer form, .composer-fields { min-height: 0 }
+.composer header, .composer header p, .value-chip, .writing-tips, .tip-meter,
+.disclosure, .disclosure span, .amounts { display: flex; align-items: center }
+.composer header { padding: 23px 25px 19px; gap: 13px; flex: none; border-color: #e7edf4 }
+.composer header img { width: 41px; flex: none }
+.composer h2 { font-size: 22px; letter-spacing: -.04em; line-height: 1.2 }
+.composer header p { font-size: 13px; color: var(--muted); gap: 6px; margin-top: 5px }
+.composer svg { flex: none }
+.composer .close { margin: -3px -7px auto auto; color: var(--muted); border-radius: 50%; padding: 7px }
+.composer .close:hover { background: #e9f3fa }
+.composer-fields { overflow-y: auto; overscroll-behavior: contain; padding: 20px 25px 0; gap: 19px }
+.composer-fields > * { flex: none; min-width: 0 }
+.composer label, .composer legend { font-size: 14px; font-weight: 640 }
+.composer .teammate-input { margin-top: 7px }
+.composer .teammate-popup ul { max-height: min(224px, 37dvh) }
+.composer .teammate-input input { height: 45px }
+.composer textarea {
+  display: block; width: 100%; padding: 11px 13px; line-height: 1.48; margin-top: 7px;
+  min-height: 89px; height: 92px; font-size: 14px;
+}
+.composer input:not([type=radio]), .composer textarea {
+  background: white; border: 1px solid #7b8fa8; border-radius: 10px; box-shadow: 0 1px 2px #1e315606;
+}
+.composer input:not([type=radio]):focus, .composer textarea:focus { outline-offset: 0 }
+.composer [role=alert] { color: #912e11; font-size: 13px; margin: 6px 0 0; background: none; padding: 0 }
+.composer footer [role=alert] { margin: 0 0 8px }
+.writing-tips { align-items: baseline; gap: 8px; margin-top: 8px; font-size: 12.5px; color: var(--muted) }
+.writing-tips button { margin-left: auto; color: var(--action); white-space: nowrap }
+.writing-tips button:hover { text-decoration: underline }
+.tip-meter { gap: 2px; --fill: var(--sky) }
+.tip-meter span { width: 11px; height: 5px; border-radius: 4px; background: var(--line) }
+.tip-meter[data-level="2"] { --fill: #db8544 }
+.tip-meter[data-level="3"] { --fill: #23816b }
+.tip-meter .filled { background: var(--fill) }
+
+.value-options { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 9px }
+.composer .value-chip {
+  flex: 1 0 auto; max-width: 100%; position: relative; justify-content: center;
+  text-align: center; color: #3e5372; cursor: pointer; padding: 5px 8px; min-height: 41px;
+  gap: 6px; font-size: 13px; font-weight: 570; border-radius: 10px; border: 1px solid #ccd9e8;
+}
+.value-chip svg { color: #337daf }
+.value-chip:hover, .amounts button:enabled:hover { background: #f0f8fe }
+.value-chip:has(:focus-visible) { outline: 3px solid #1e70a0; outline-offset: 2px }
+.composer .value-chip:has(:checked), .amounts button[aria-pressed=true] {
+  background: #e3f3ff; color: #144b78; border-color: #419ed4; box-shadow: inset 0 0 0 .5px #419ed4;
+}
+.value-chip:has(:checked) svg { stroke-width: 3; color: #0b6397 }
+.composer-points { border-top: 1px solid #e4ebf4 }
+.composer-points button:disabled { cursor: not-allowed }
+.disclosure { width: 100%; min-height: 52px; font-size: 14px; justify-content: space-between; gap: 8px }
+.disclosure span { gap: 7px }
+.disclosure small, .disclosure .remaining { color: var(--muted); font-weight: 420; font-size: 13px }
+.disclosure span:first-child svg { color: #bf6726 }
+.disclosure[aria-expanded=true] .remaining svg { transform: rotate(180deg) }
+.amounts { gap: 7px }
+.amounts button, .amounts input {
+  flex: 1; min-width: 0; padding: 8px 4px; font-size: 14px; border: 1px solid #cad9ea; border-radius: 9px;
+}
+.amounts input { flex: 1.7; min-width: 82px; padding-left: 10px }
+.composer #points-hint { margin: 6px 0 12px }
+.composer footer { padding: 8px 25px 20px; flex: none }
+.composer .primary { width: 100%; min-height: 47px; font-size: 15px; border-radius: 11px }
+
+@media (max-width: 565px) {
+  .composer { width: min(96vw, 460px); max-height: calc(100dvh - 12px); border-radius: 17px }
+  .composer header { padding: 15px 16px; gap: 10px }
+  .composer header img { width: 32px }
+  .composer h2 { font-size: 19px }
+  .composer header p { font-size: 12px }
+  .composer-fields { gap: 15px; padding: 16px 16px 0 }
+  .composer footer { padding: 8px 16px max(9px, env(safe-area-inset-bottom)); border-top: 1px solid #e4ebf4 }
+  .value-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px }
+  .composer .value-chip { min-height: 40px }
+  .composer .teammate-input input, .composer textarea, .amounts input { font-size: 16px }
+  .composer .teammate-input input { padding-left: 39px; padding-right: 32px }
+  .composer .teammate-input > :first-child { left: 19px }
+  .composer textarea { min-height: 84px; height: 91px; line-height: 1.35 }
+  .disclosure { min-height: 46px; font-size: 13px; flex-wrap: wrap }
+  .disclosure span { gap: 5px }
+  .writing-tips { gap: 6px }
+  .composer .primary { min-height: 44px }
+}
+@media (max-width: 360px) {
+  .composer header img { display: none }
+  .composer .value-chip, .disclosure, .disclosure small, .disclosure .remaining { font-size: 12px }
+  .disclosure, .disclosure span, .amounts { gap: 4px }
+  .amounts button { padding-inline: 1px; font-size: 13px }
+  .amounts input { padding-left: 6px }
+  .composer .teammate-input input::placeholder { font-size: 13px }
+  .tip-meter span { width: 7px }
+}

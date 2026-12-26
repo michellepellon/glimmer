@@ -1,0 +1,42 @@
+services:
+  db:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: glimmer
+      POSTGRES_USER: glimmer
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-local_demo_only}
+    volumes:
+      - pgdata:/var/lib/postgresql
+    ports:
+      - "127.0.0.1:${DB_PORT:-5448}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U glimmer -d glimmer"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+  app:
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      HOST: 0.0.0.0
+      PGHOST: db
+      DB_PORT: 5432
+      PGPASSWORD: ${POSTGRES_PASSWORD:-local_demo_only}
+      APP_MODE: ${APP_MODE:-demo}
+      ENTRA_TENANT_ID: ${ENTRA_TENANT_ID:-}
+      ENTRA_CLIENT_ID: ${ENTRA_CLIENT_ID:-}
+      ENTRA_CLIENT_SECRET: ${ENTRA_CLIENT_SECRET:-}
+      ADMIN_OBJECT_IDS: ${ADMIN_OBJECT_IDS:-}
+    ports:
+      - "127.0.0.1:${APP_PORT:-3040}:3040"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3040/health').then(r=>process.exit(r.ok?0:1))"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+volumes:
+  pgdata: {}

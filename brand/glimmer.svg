@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 100" role="img" aria-label="Glimmer">
+  <g transform="translate(3 4) scale(.92)">
+  <path fill="#1E3156" d="M47 95C23 93 4 75 2 48Q2 42 8 44C33 52 49 65 51 90Q52 96 47 95Z"/>
+  <path fill="#56B5E6" d="M53 72C58 58 74 48 93 43Q99 42 98 48C96 71 80 90 57 94Q57 83 53 72Z"/>
+  <path fill="#56B5E6" d="M39 6Q42-2 45 6C48 19 52 23 64 27Q72 30 64 33C52 37 48 42 45 54Q42 62 39 54C36 42 32 37 20 33Q12 30 20 27C32 23 36 19 39 6Z"/>
+  <path fill="#F4A262" d="M70 3Q71-1 73 3C74.5 9 76 10.5 82 12Q86 13.5 82 15C76 16.5 74.5 18 73 24Q71.5 28 70 24C68.5 18 67 16.5 61 15Q57 13.5 61 12C67 10.5 68.5 9 70 3Z"/>
+  </g>
+  <g transform="translate(105 1)">
+  <g stroke="#1E3156" stroke-width="12" stroke-linejoin="round" stroke-linecap="round" fill="none">
+    <path d="M54 30C49 24 42 21 34 21C-2 21 -2 78 34 78C50 78 61 67 61 51H37"/>
+    <path d="M79 20V77M100 39V77"/>
+    <path transform="translate(121)" d="M0 39V77M0 54C0 30 30 30 30 52V77M30 54C30 30 60 30 60 52V77"/>
+    <path transform="translate(202)" d="M0 39V77M0 54C0 30 30 30 30 52V77M30 54C30 30 60 30 60 52V77"/>
+    <path d="M317 72C306 83 280 80 280 58C280 30 319 31 319 57H281"/>
+    <path d="M337 39V77M337 58C337 47 345 38 356 38"/>
+  </g>
+  <circle fill="#1E3156" cx="100" cy="20" r="6.9"/>
+  </g>
+</svg>

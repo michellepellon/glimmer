@@ -1,0 +1,30 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.22/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.22",
+  "version": "0.1.0",
+  "id": "00000000-0000-4000-8000-000000000000",
+  "developer": {
+    "name": "Glimmer",
+    "websiteUrl": "https://glimmer.example.com",
+    "privacyUrl": "https://glimmer.example.com/privacy",
+    "termsOfUseUrl": "https://glimmer.example.com/terms"
+  },
+  "icons": { "color": "color.png", "outline": "outline.png" },
+  "name": { "short": "Glimmer", "full": "Glimmer employee recognition" },
+  "description": {
+    "short": "Thank a teammate and celebrate milestones.",
+    "full": "Share appreciation with peers, connect recognition to company values and track points in Microsoft Teams."
+  },
+  "accentColor": "#1E3156",
+  "staticTabs": [{
+    "entityId": "glimmer",
+    "name": "Glimmer",
+    "contentUrl": "https://glimmer.example.com/",
+    "scopes": ["personal"]
+  }],
+  "validDomains": ["glimmer.example.com"],
+  "webApplicationInfo": {
+    "id": "00000000-0000-4000-8000-000000000000",
+    "resource": "api://glimmer.example.com/00000000-0000-4000-8000-000000000000"
+  }
+}
