@@ -56,3 +56,9 @@ DB_PORT=5449 docker compose -p glimmer-test up -d --wait db
 TEST_DB_PORT=5449 pnpm test
 docker compose -p glimmer-test down -v
 ```
+
+GitHub runs the tests and build on every pull request and every push to `main`.
+
+## License
+
+[MIT](LICENSE)
