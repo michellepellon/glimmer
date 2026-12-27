@@ -32,6 +32,9 @@ live tenant.
 - **Matching people.** Microsoft's example fills `externalId` from the mail
   nickname, which may be missing or not unique. Glimmer identifies people by
   Entra object ID, so the mapping must send that instead.
+- **Office location.** Microsoft's example sends it as an address of type `other`, but
+  the [known issues](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/known-issues)
+  say only `work` addresses are processed. Map it to a `work` address and test it.
 - **Group names must be unique.** Entra finds groups by `displayName`. Groups are
   created empty, then members are added and removed with PATCH requests.
 - **Leavers.** Disabled, deleted or unassigned people are sent as `active: false`.

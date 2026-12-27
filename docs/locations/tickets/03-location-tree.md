@@ -1,7 +1,7 @@
 # Where the location tree comes from
 
 Type: `wayfinder:grilling`
-Status: open
+Status: closed
 Blocked by: [What Entra can send over SCIM](01-entra-scim.md)
 
 ## Question
@@ -15,3 +15,28 @@ Region a Market is in?
 
 Also settle how Glimmer tells a location group from any other assigned group,
 and what happens when a Site moves to another Market.
+
+## Answer
+
+Decided on 2026-12-27.
+
+- **Site comes from Entra.** Each person's `officeLocation` names their Site and
+  arrives through SCIM. On-premises Active Directory calls this field
+  `physicalDeliveryOfficeName`.
+- **Market and Region are set once per Site in Glimmer's Admin.** Entra has no
+  standard attribute for either.
+- **Groups do not define the tree**, so Glimmer does not need a group for each Site
+  to know where someone works.
+
+**Why not store all three on each person?** Two people at one Site could end up in
+different Markets, and moving a Site would mean updating everyone who works there.
+Here it is one change in Admin. The cost is that someone must place each new Site.
+
+**Proposed, not yet confirmed**
+
+- A blank or unknown office gives no Site access and appears in Admin to fix.
+- A Site with no Market or Region yet still works as a Site.
+- Different spellings must not create two Sites. Use a fixed list or site codes.
+
+What happens to older recognition when a Site moves is settled in
+[What happens to history when people or Sites move](07-moves-and-closures.md).

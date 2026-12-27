@@ -6,7 +6,7 @@ Label: `wayfinder:map`
 
 A build-ready spec, `docs/locations/spec.md`, for locations in Glimmer: Sites in
 Markets in Regions, plus Shared Services. Microsoft Entra supplies people and
-location groups through SCIM. Recognition is private to a location by default,
+their Sites through SCIM. Recognition is private to a location by default,
 and some is deliberately shared more widely. This pull request ends with the
 spec. Code comes in later pull requests.
 
@@ -27,6 +27,7 @@ spec. Code comes in later pull requests.
 ## Decisions so far
 
 - [What Entra can send over SCIM](tickets/01-entra-scim.md): people and flat groups only. Entra cannot send the Site, Market and Region tree through nested groups.
+- [Where the location tree comes from](tickets/03-location-tree.md): Site comes from Entra `officeLocation`. Admins set the Market and Region for each Site in Glimmer.
 
 ## Not yet specified
 
