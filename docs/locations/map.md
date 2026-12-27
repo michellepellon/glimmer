@@ -1,0 +1,42 @@
+# Locations in Glimmer
+
+Label: `wayfinder:map`
+
+## Destination
+
+A build-ready spec, `docs/locations/spec.md`, for locations in Glimmer: Sites in
+Markets in Regions, plus Shared Services. Microsoft Entra supplies people and
+location groups through SCIM. Recognition is private to a location by default,
+and some is deliberately shared more widely. This pull request ends with the
+spec. Code comes in later pull requests.
+
+## Notes
+
+- Terms: [CONTEXT.md](../../CONTEXT.md). Use the domain-modeling skill on every ticket.
+- Setting: healthcare organizations with many sites. Visibility rules must be
+  enforced by the server, not only hidden on screen.
+- SCIM replaces today's Microsoft Graph directory sync. Two systems must not
+  write the same staff list.
+- Prefer the smallest design that works. Question every setting and role.
+- This repository is public. Keep real site names, tenant IDs and staff details
+  out of tickets.
+- Tickets are files in [tickets](tickets). `Status` is `open`, `claimed` or
+  `closed`. A ticket is ready when it is open and everything in `Blocked by` is
+  closed. Record the answer in the ticket, then add one line below.
+
+## Decisions so far
+
+- [What Entra can send over SCIM](tickets/01-entra-scim.md): people and flat groups only. Entra cannot send the Site, Market and Region tree through nested groups.
+
+## Not yet specified
+
+- **Celebrations.** Whether birthdays and anniversaries follow the same rules as recognition.
+- **Patient information.** Locations limit who sees a message but do not make patient details safe to post. What reminder or control is needed?
+- **Reporting.** Whether exports and totals need Site, Market and Region columns.
+- **Existing installs.** What people see between the upgrade and the first SCIM sync.
+- **Demo.** What fictional locations the demo needs to show the idea.
+
+## Out of scope
+
+- Building the feature. It follows the spec, in separate pull requests.
+- Posting recognition to Teams channels. Glimmer does not do this today.
