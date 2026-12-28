@@ -17,8 +17,8 @@ out from current membership. It is hard to change later.
 
 ## Answer
 
-Decided on 2026-12-28. Each recognition stores the sender's and recipient's home
-Sites when it is sent. Those Sites do not change when people move.
+Decided on 2026-12-28. Each recognition stores where the sender and recipient worked
+when it was sent. That does not change when people move.
 
 | What changes | What happens to older recognition |
 |---|---|

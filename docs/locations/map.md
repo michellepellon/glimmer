@@ -36,13 +36,11 @@ spec. Code comes in later pull requests.
 - [How locations look in the app](tickets/10-screens.md): a menu above the feed, a label on every post, and a composer that names the Sites that will see it.
 - [Check what Entra already has](tickets/04-entra-readiness.md): Entra is the source for offices, and each gap has a plan. Glimmer needs a public HTTPS address.
 - [How SCIM replaces directory sync](tickets/09-scim-changeover.md): the old sync is removed, a secret token protects SCIM, and an upgrade pauses access until the first sync.
+- [Celebrations, exports, older recognition and the demo](tickets/11-remaining-details.md): celebrations follow your Sites, exports gain locations, and older recognition stays visible to everyone.
 
 ## Not yet specified
 
-- **Celebrations.** Whether birthdays and anniversaries follow the same rules as recognition.
-- **Reporting.** Whether exports and totals need Site, Market and Region columns.
-- **Existing installs.** What people see between the upgrade and the first SCIM sync.
-- **Demo.** What fictional locations the demo needs to show the idea.
+Nothing. The [spec](spec.md) is ready to build.
 
 ## Out of scope
 

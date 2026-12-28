@@ -16,6 +16,10 @@ _Avoid_: Office, facility, branch
 The one Site a person belongs to. Shared Services staff have none.
 _Avoid_: Primary location, base
 
+**Office**:
+The work location name Entra sends for a person. Several office names can mean the same Site.
+_Avoid_: Using it to mean the Site itself
+
 **Market**:
 A group of Sites.
 _Avoid_: Area, district

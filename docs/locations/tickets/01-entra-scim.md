@@ -66,3 +66,7 @@ directory, but it adds this new secret.
 Entra syncs every non-guest user who has an `officeLocation`. Glimmer does not use
 Entra groups, so it does not need P1. The filter still has to be tested, including
 what happens when someone's office is cleared: Entra then treats them as a leaver.
+
+**Corrected on 2026-12-28:** Entra [cannot filter on `userType`](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/known-issues),
+so it cannot test directly for guests. The [spec](../spec.md) filters on the sign-in
+name instead, which contains `#EXT#` for most guests.
