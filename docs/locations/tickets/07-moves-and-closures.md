@@ -33,7 +33,5 @@ The sender chose Our Sites with the old Site in mind.
 **The cost:** someone who transfers loses sight of the old Site's other recognition
 unless an administrator grants access.
 
-**Proposed, not yet confirmed**
-
-- When an office is renamed in Entra, an administrator can connect the new name to
-  the existing Site. Otherwise Glimmer sees a new Site and the history splits.
+**Renamed offices:** when an office is renamed in Entra, an administrator can connect
+the new name to the existing Site, so the history does not split.

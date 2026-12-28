@@ -32,12 +32,14 @@ Decided on 2026-12-27.
 different Markets, and moving a Site would mean updating everyone who works there.
 Here it is one change in Admin. The cost is that someone must place each new Site.
 
+**Renamed or misspelled offices:** an administrator can connect more than one office
+name to the same Site. Decided on 2026-12-28.
+
 **Proposed, not yet confirmed**
 
 - An office that Glimmer does not know gives no Site access and appears in Admin to
   fix. People with a blank office are not synced, so they cannot sign in.
 - A Site with no Market or Region yet still works as a Site.
-- Different spellings must not create two Sites. Use a fixed list or site codes.
 
 What happens to older recognition when a Site moves is settled in
 [What happens to history when people or Sites move](07-moves-and-closures.md).
