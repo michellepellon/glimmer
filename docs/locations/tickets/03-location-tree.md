@@ -34,7 +34,8 @@ Here it is one change in Admin. The cost is that someone must place each new Sit
 
 **Proposed, not yet confirmed**
 
-- A blank or unknown office gives no Site access and appears in Admin to fix.
+- An office that Glimmer does not know gives no Site access and appears in Admin to
+  fix. People with a blank office are not synced, so they cannot sign in.
 - A Site with no Market or Region yet still works as a Site.
 - Different spellings must not create two Sites. Use a fixed list or site codes.
 

@@ -12,6 +12,10 @@ _Avoid_: Praise, applause, kudos
 One physical place where staff work, such as a hospital or clinic. The smallest location.
 _Avoid_: Office, facility, branch
 
+**Home Site**:
+The one Site a person belongs to. They may also have access to others.
+_Avoid_: Primary location, base
+
 **Market**:
 A group of Sites.
 _Avoid_: Area, district

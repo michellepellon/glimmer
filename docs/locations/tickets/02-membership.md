@@ -16,7 +16,10 @@ Cases the answer must settle:
   or several teams? Does it sit beside Regions or outside the tree?
 - A new hire has an account but no office location yet.
 
-[Where the location tree comes from](03-location-tree.md) settles one Site per
-person from `officeLocation`, which holds a single value. Still open: how anyone
-gets access to more than one Site, and what marks someone as Shared Services. An
-office location cannot, because central staff may sit at a Site they do not belong to.
+## Settled so far
+
+- Everyone has one home Site, from [Entra `officeLocation`](03-location-tree.md).
+- Administrators give extra Site access in Glimmer. It does not come from Entra groups.
+
+Still open: whether that access can cover a whole Market or Region, whether it ends
+by itself, and how Glimmer recognizes Shared Services.

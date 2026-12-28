@@ -19,10 +19,11 @@ live tenant.
 - **Groups are flat.** Entra [reads only direct members of an assigned group](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/how-provisioning-works)
   and does not support nested groups. "Site belongs to Market" cannot come from
   group nesting.
-- **Only assigned people and groups arrive**, when provisioning is set to sync
-  assigned users and groups. This limits what Glimmer learns about the directory.
-- **Group assignment needs Entra ID P1 or P2.** Dynamic groups work, but changes
-  wait for Entra to update the group first.
+- **People can be synced without groups.** Entra can sync all users through a
+  [filter on their attributes](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/define-conditional-rules-for-provisioning-user-accounts).
+  Microsoft recommends syncing assigned users for speed, so time the first sync.
+- **Provisioning people is in the free tier.** Provisioning groups, or assigning
+  people by group, [needs Entra ID P1 or P2](https://learn.microsoft.com/en-us/entra/fundamentals/licensing).
 
 **What the spec must cover**
 
@@ -59,3 +60,9 @@ in one of two ways:
 
 SCIM removes the current Graph client secret and its permission to read the whole
 directory, but it adds this new secret.
+
+**Decided on 2026-12-27**
+
+Entra syncs every non-guest user who has an `officeLocation`. Glimmer does not use
+Entra groups, so it does not need P1. The filter still has to be tested, including
+what happens when someone's office is cleared: Entra then treats them as a leaver.

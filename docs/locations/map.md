@@ -26,7 +26,7 @@ spec. Code comes in later pull requests.
 
 ## Decisions so far
 
-- [What Entra can send over SCIM](tickets/01-entra-scim.md): people and flat groups only. Entra cannot send the Site, Market and Region tree through nested groups.
+- [What Entra can send over SCIM](tickets/01-entra-scim.md): sync all non-guest users who have an office. No Entra groups, so no P1 license.
 - [Where the location tree comes from](tickets/03-location-tree.md): Site comes from Entra `officeLocation`. Admins set the Market and Region for each Site in Glimmer.
 
 ## Not yet specified
