@@ -29,6 +29,7 @@ spec. Code comes in later pull requests.
 - [What Entra can send over SCIM](tickets/01-entra-scim.md): sync all non-guest users who have an office. No Entra groups, so no P1 license.
 - [Where the location tree comes from](tickets/03-location-tree.md): Site comes from Entra `officeLocation`. Admins set the Market and Region for each Site in Glimmer.
 - [Who belongs where](tickets/02-membership.md): one home Site each. Admins grant extra Sites, Markets or Regions, with an optional end date. Shared Services is one group outside the Regions.
+- [Who can recognize whom](tickets/05-who-can-recognize.md): anyone can recognize anyone. The picker shows your own Sites first, and search finds everyone else.
 
 ## Not yet specified
 
