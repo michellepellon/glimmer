@@ -27,6 +27,14 @@ export const profile = z.strictObject({
   birthday: z.string().refine(v => z.iso.date().safeParse('2000-' + v).success, 'Use MM-DD for birthdays.').nullable(),
   hired: z.iso.date().nullable(),
 });
+export const place = z.strictObject({
+  id: z.uuid(),
+  kind: z.enum(['site', 'market', 'region']),
+  name: z.string().trim().min(1, 'Enter a name.').max(128).regex(/^[^\r\n\x00]+$/, 'Use a single line for the name.'),
+  parent: z.uuid().nullable(),
+});
+export const placement = z.strictObject({ name: z.string(), location: z.uuid().nullable() });
+export const access = z.strictObject({ employee: z.uuid(), location: z.uuid(), until: z.iso.date().nullable() });
 export const period = z.object({ from: z.iso.date(), to: z.iso.date() })
   .refine(p => p.from <= p.to, 'Select an end date on or after the start date.');
 

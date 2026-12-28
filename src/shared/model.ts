@@ -26,8 +26,15 @@ export interface Dashboard {
   today: string;
 }
 
+export type Location = { id: string; kind: 'site' | 'market' | 'region' | 'shared'; name: string; parent: string | null };
+export type Office = { name: string; location: string | null };
+export type Grant = { employee: string; location: string; until: string | null };
+
 export interface AdminData extends Limits {
   companyName: string;
-  employees: Employee[];
+  employees: (Employee & { office: string | null })[];
+  locations: Location[];
+  offices: Office[];
+  grants: Grant[];
   values: string[];
 }

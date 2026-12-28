@@ -4,11 +4,11 @@ import { resolve } from 'node:path';
 import { and, asc, desc, eq, gte, isNull, lt, or, sql, sum } from 'drizzle-orm';
 import { ZodError } from 'zod';
 import type { PostgresJsDatabase } from 'drizzle-orm/postgres-js';
-import { applause, employees, settings } from '../database/schema.js';
-import type { Dashboard, Limits } from '../shared/model.js';
+import { applause, employees, grants, locations, offices, settings } from '../database/schema.js';
+import type { AdminData, Dashboard, Limits, Location } from '../shared/model.js';
 import type { identity } from './identity.js';
 import { scim } from './scim.js';
-import { company, configuration, csv, day, monthStart, period, profile, recognition, upcoming } from './rules.js';
+import { access as grant, company, configuration, csv, day, monthStart, period, place, placement, profile, recognition, upcoming } from './rules.js';
 
 class Problem extends Error {
   constructor(public status: number, message: string) { super(message); }
@@ -116,10 +116,16 @@ export function createApp(db: PostgresJsDatabase, auth: ReturnType<typeof identi
     });
   });
 
-  app.get('/api/admin', async req => {
+  app.get('/api/admin', async (req): Promise<AdminData> => {
     await access(req, true);
-    const [{ tenant, id, ...config }] = await db.select().from(settings);
-    return { ...config, employees: await db.select().from(employees).where(active).orderBy(asc(employees.name)) };
+    const [[{ tenant, id, ...config }], people, places, sources, extra] = await Promise.all([
+      db.select().from(settings),
+      db.select().from(employees).where(active).orderBy(asc(employees.name)),
+      db.select().from(locations).orderBy(asc(locations.name)),
+      db.select().from(offices).orderBy(asc(offices.name)),
+      db.select().from(grants),
+    ]);
+    return { ...config, employees: people, locations: places, offices: sources, grants: extra };
   });
   app.put('/api/admin/company', async req => {
     await access(req, true);
@@ -136,6 +142,53 @@ export function createApp(db: PostgresJsDatabase, auth: ReturnType<typeof identi
     const { id, ...fields } = profile.parse(req.body);
     const rows = await db.update(employees).set(fields).where(and(active, eq(employees.id, id))).returning();
     if (!rows.length) throw new Problem(404, 'Employee not found.');
+    return { ok: true };
+  });
+
+  async function kind(id: string) {
+    const [row] = await db.select().from(locations).where(eq(locations.id, id));
+    return row?.kind;
+  }
+  const parents: Partial<Record<Location['kind'], Location['kind']>> = { site: 'market', market: 'region' };
+
+  app.put('/api/admin/location', async req => {
+    await access(req, true);
+    const input = place.parse(req.body);
+    if (input.parent && (!parents[input.kind] || await kind(input.parent) !== parents[input.kind]))
+      throw new Problem(400, 'Put Sites in Markets and Markets in Regions.');
+    const rows = await db.insert(locations).values(input).onConflictDoUpdate({
+      target: locations.id, set: { name: input.name, parent: input.parent }, setWhere: eq(locations.kind, input.kind),
+    }).returning().catch(error => {
+      if (error.cause?.code === '23505') throw new Problem(409, `There is already a ${input.kind} with that name.`);
+      throw error;
+    });
+    if (!rows.length) throw new Problem(400, 'A location cannot change its type.');
+    return { ok: true };
+  });
+
+  app.put('/api/admin/office', async req => {
+    await access(req, true);
+    const { name, location } = placement.parse(req.body);
+    if (location && !['site', 'shared'].includes(await kind(location) ?? '')) throw new Problem(400, 'Choose a Site or Shared Services.');
+    const rows = await db.update(offices).set({ location }).where(eq(offices.name, name)).returning();
+    if (!rows.length) throw new Problem(404, 'Office not found.');
+    return { ok: true };
+  });
+
+  app.put('/api/admin/grant', async req => {
+    await access(req, true);
+    const input = grant.parse(req.body);
+    if (!['site', 'market', 'region'].includes(await kind(input.location) ?? '')) throw new Problem(400, 'Choose a Site, Market or Region.');
+    if (input.until && input.until < day(new Date())) throw new Problem(400, 'Choose an end date that has not passed.');
+    if (!await db.$count(employees, and(active, eq(employees.id, input.employee)))) throw new Problem(404, 'Employee not found.');
+    await db.insert(grants).values(input)
+      .onConflictDoUpdate({ target: [grants.employee, grants.location], set: { until: input.until } });
+    return { ok: true };
+  });
+  app.delete('/api/admin/grant', async req => {
+    await access(req, true);
+    const { employee, location } = grant.omit({ until: true }).parse(req.body);
+    await db.delete(grants).where(and(eq(grants.employee, employee), eq(grants.location, location)));
     return { ok: true };
   });
 

@@ -165,7 +165,8 @@ The [screens ticket](tickets/10-screens.md) has the sketch.
 
 **Admin**
 - One Sites table has each Site's office names, Market and Region, with unplaced
-  offices first. Place an office in a new Site, an existing Site or Shared Services.
+  offices first. Forms above it place an office in a new Site, an existing Site or
+  Shared Services, and add or change locations.
 - A Region belongs to the Market, so changing it changes every Site in that Market. Say so.
 - Locations can be renamed but not deleted **(builder's call)**.
 - Grants go in the existing employee panel, with an optional end date.
@@ -180,8 +181,8 @@ Everything works with a keyboard, a screen reader and a phone-width screen.
 - Seed at least one person in Shared Services, one recognition for Everyone and one
   that the demo user cannot see.
 
-Existing demo databases are not reseeded. Say in the README that
-`docker compose down -v` starts a new one, and that it deletes the old data.
+Demo databases made before locations existed gain these locations the next time the
+server starts. One office is a misspelling left for the administrator to place.
 
 ## Build order
 

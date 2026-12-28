@@ -28,7 +28,7 @@ To run Glimmer for your organization, see [Glimmer for Microsoft Teams](teams/RE
   including posts without points. The points total covers all time. Giving
   allowances reset monthly at midnight UTC.
 - **Admin** lets you set the company name shown on work anniversaries and
-  manage values, allowances, employee milestones and CSV exports.
+  manage values, allowances, employee milestones, locations and CSV exports.
   Exports include both selected dates in UTC, one row per recognition, including
   zero-point posts. Use the entry ID to avoid double-counting. All dollar
   conversion and redemption happen outside Glimmer.
