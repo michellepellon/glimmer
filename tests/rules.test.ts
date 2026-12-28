@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { company, configuration, csv, monthStart, period, profile, recognition, upcoming } from '../src/server/rules.js';
 import { celebrationLabel } from '../src/client/celebration.js';
 import { identity } from '../src/server/identity.js';
@@ -78,20 +78,7 @@ describe('identity', () => {
   });
   it('does not fall back to demo when a Teams token is absent', async () => {
     const auth = identity({ APP_MODE: 'entra', ENTRA_CLIENT_ID: post.id, ENTRA_TENANT_ID: post.id,
-      ENTRA_CLIENT_SECRET: 'test', ADMIN_OBJECT_IDS: post.recipient });
+      SCIM_TOKEN: 'x'.repeat(43), ADMIN_OBJECT_IDS: post.recipient });
     await expect(auth.verify()).rejects.toThrow();
-  });
-  it('syncs accounts without a user type but skips guests and disabled accounts', async () => {
-    const auth = identity({ APP_MODE: 'entra', ENTRA_CLIENT_ID: post.id, ENTRA_TENANT_ID: post.id,
-      ENTRA_CLIENT_SECRET: 'test', ADMIN_OBJECT_IDS: post.recipient });
-    const user = (displayName: string, userType: string | null, accountEnabled = true) =>
-      ({ id: crypto.randomUUID(), displayName, userType, accountEnabled });
-    vi.stubGlobal('fetch', vi.fn()
-      .mockResolvedValueOnce(Response.json({ access_token: 'test' }))
-      .mockResolvedValueOnce(Response.json({ value: [
-        user('Member', 'Member'), user('Older', null), user('Guest', 'Guest'), user('Disabled', 'Member', false),
-      ] })));
-    try { expect((await auth.directory!()).map(p => p.name)).toEqual(['Member', 'Older']); }
-    finally { vi.unstubAllGlobals(); }
   });
 });

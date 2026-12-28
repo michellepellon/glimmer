@@ -1,9 +1,9 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import { Download, RefreshCw } from 'lucide-react';
+import { Download } from 'lucide-react';
 import { request, response } from './api.js';
 import type { AdminData } from '../shared/model.js';
 
-export function Admin({ demo, today, refresh }: { demo: boolean; today: string; refresh: () => Promise<void> }) {
+export function Admin({ today, refresh }: { today: string; refresh: () => Promise<void> }) {
   const [data, setData] = useState<AdminData>();
   const [selected, select] = useState('');
   const [notice, setNotice] = useState('');
@@ -58,13 +58,7 @@ export function Admin({ demo, today, refresh }: { demo: boolean; today: string; 
 
   const person = data?.employees.find(p => p.id === selected) ?? data?.employees[0];
   return <section>
-    <div className="between mb-5"><h1>Admin</h1>
-      {!demo && <button className="secondary" aria-disabled={busy} onClick={() => run(async () => {
-        const { count } = await request<{ count: number }>('/admin/sync', 'POST');
-        await Promise.all([load(), refresh()]);
-        return `Synced ${count} employees.`;
-      })}><RefreshCw size={16}/> Sync directory</button>}
-    </div>
+    <h1 className="mb-5">Admin</h1>
     {notice && <p role="status">{notice}</p>}
     {error && <p role="alert">{error}</p>}
     {data && <div className="admin-grid">

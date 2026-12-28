@@ -10,6 +10,9 @@ export const settings = pgTable('settings', {
   managerPoints: integer('manager_points').notNull().default(5000),
 }, t => [check('singleton', sql`${t.id} = 1`)]);
 
+// Work locations exactly as Entra names them.
+export const offices = pgTable('offices', { name: text().primaryKey() });
+
 export const employees = pgTable('employees', {
   id: uuid().primaryKey(),
   name: text().notNull(),
@@ -17,6 +20,7 @@ export const employees = pgTable('employees', {
   manager: boolean().notNull().default(false),
   birthday: text(), // MM-DD only
   hired: date(),
+  office: text().references(() => offices.name), // Null until SCIM supplies one.
 });
 
 // Each recognition is its own ledger entry. Values retain their original label.

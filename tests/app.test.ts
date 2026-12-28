@@ -41,7 +41,7 @@ describe.skipIf(!port)('server', () => {
     database = await connect('demo');
     // The bearer value is the user ID. Nobody is an administrator.
     app = createApp(database.db, {
-      tenant: 'demo', directory: null,
+      tenant: 'demo', scimToken: null,
       verify: async (id?: string) => ({ id: id!, admin: false, name: 'Test' }),
     } as unknown as Auth);
   });
