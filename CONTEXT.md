@@ -13,7 +13,7 @@ One physical place where staff work, such as a hospital or clinic. The smallest 
 _Avoid_: Office, facility, branch
 
 **Home Site**:
-The one Site a person belongs to. They may also have access to others.
+The one Site a person belongs to. Shared Services staff have none.
 _Avoid_: Primary location, base
 
 **Market**:
@@ -25,8 +25,12 @@ A group of Markets. The largest location.
 _Avoid_: Division, territory
 
 **Shared Services**:
-Central teams that support Sites instead of belonging to one.
+The one group of central staff who support Sites instead of belonging to one. It sits outside the Regions.
 _Avoid_: Corporate, headquarters
 
 **Location**:
 Any Site, Market or Region.
+
+**Grant**:
+Access to a Location beyond a person's Home Site, given by an administrator. It may have an end date.
+_Avoid_: Permission, assignment, membership
