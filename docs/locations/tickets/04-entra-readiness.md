@@ -24,11 +24,12 @@ This repository is public. Record only short answers here, never names or counts
 
 ## Answer
 
-Decided on 2026-12-28. Entra is the source for offices. The gaps have this plan:
+Decided on 2026-12-28. Glimmer reads offices from Entra, which
+an HR system fills in. The gaps have this plan:
 
 | Gap | Plan |
 |---|---|
-| Some staff have no office | Fix real staff records before launch. Leave non-staff accounts blank, which keeps them out of Glimmer. |
+| Some staff have no office | Fix real staff records before launch, in the HR system if it would overwrite changes made in Entra. Leave non-staff accounts blank, which keeps them out of Glimmer. |
 | Some offices are misspelled or odd | An administrator connects them to the right Site in Glimmer. Fixing them in Entra is optional. |
 | Changing an office changes what someone can see | Accepted, as long as only trusted administrators and systems can edit offices. Confirm who can before launch. |
 | Clearing an office removes access | Accepted. Tell whoever maintains offices. Test that access returns when the office is filled in again. |

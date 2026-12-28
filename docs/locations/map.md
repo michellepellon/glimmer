@@ -35,6 +35,7 @@ spec. Code comes in later pull requests.
 - [Who administers a location](tickets/08-administration.md): the same HR administrators as today, with no local ones. They can connect a renamed or misspelled office to an existing Site.
 - [How locations look in the app](tickets/10-screens.md): a menu above the feed, a label on every post, and a composer that names the Sites that will see it.
 - [Check what Entra already has](tickets/04-entra-readiness.md): Entra is the source for offices, and each gap has a plan. Glimmer needs a public HTTPS address.
+- [How SCIM replaces directory sync](tickets/09-scim-changeover.md): the old sync is removed, a secret token protects SCIM, and an upgrade pauses access until the first sync.
 
 ## Not yet specified
 
