@@ -30,11 +30,11 @@ spec. Code comes in later pull requests.
 - [Where the location tree comes from](tickets/03-location-tree.md): Site comes from Entra `officeLocation`. Admins set the Market and Region for each Site in Glimmer.
 - [Who belongs where](tickets/02-membership.md): one home Site each. Admins grant extra Sites, Markets or Regions, with an optional end date. Shared Services is one group outside the Regions.
 - [Who can recognize whom](tickets/05-who-can-recognize.md): anyone can recognize anyone. The picker shows your own Sites first, and search finds everyone else.
+- [Who can see a recognition](tickets/06-who-can-see.md): the home Sites of the sender and recipient by default, or Everyone if the sender chooses. The composer warns against patient information.
 
 ## Not yet specified
 
 - **Celebrations.** Whether birthdays and anniversaries follow the same rules as recognition.
-- **Patient information.** Locations limit who sees a message but do not make patient details safe to post. What reminder or control is needed?
 - **Reporting.** Whether exports and totals need Site, Market and Region columns.
 - **Existing installs.** What people see between the upgrade and the first SCIM sync.
 - **Demo.** What fictional locations the demo needs to show the idea.

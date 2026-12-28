@@ -34,3 +34,7 @@ Any Site, Market or Region.
 **Grant**:
 Access to a Location beyond a person's Home Site, given by an administrator. It may have an end date.
 _Avoid_: Permission, assignment, membership
+
+**Audience**:
+Who can read a recognition. Either Our Sites, meaning the home Sites of the sender and recipient, or Everyone.
+_Avoid_: Visibility, scope, channel
