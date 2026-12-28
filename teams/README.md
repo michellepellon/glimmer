@@ -28,6 +28,7 @@ Entra sends people to Glimmer through SCIM, a standard for keeping staff lists i
 
 5. Turn on [Prevent accidental deletions](https://learn.microsoft.com/en-us/entra/identity/app-provisioning/accidental-deletions) with a limit and a notification email.
 6. Provision one person on demand and check them in Glimmer. Then start provisioning.
+7. In Glimmer, open **Admin → Sites** and connect each office to a Site or to Shared Services. Several offices can belong to one Site, which handles misspellings. Add Markets and Regions if you use them.
 
 People who leave, are blocked or lose their office in Entra lose access. Their recognition stays. To change the token, replace it in both places. Entra's updates fail until they match.
 

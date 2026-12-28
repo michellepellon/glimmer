@@ -2,6 +2,7 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { Download } from 'lucide-react';
 import { request, response } from './api.js';
 import type { AdminData } from '../shared/model.js';
+import { Grants, Locations } from './locations.js';
 
 export function Admin({ today, refresh }: { today: string; refresh: () => Promise<void> }) {
   const [data, setData] = useState<AdminData>();
@@ -41,6 +42,12 @@ export function Admin({ today, refresh }: { today: string; refresh: () => Promis
     });
   }
 
+  const change: Parameters<typeof Locations>[0]['save'] = (notice, ...changes) => void run(async () => {
+    try { for (const [path, method, body] of changes) await request('/admin/' + path, method, body); }
+    finally { await load(); }
+    return notice;
+  });
+
   function download(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
@@ -59,8 +66,8 @@ export function Admin({ today, refresh }: { today: string; refresh: () => Promis
   const person = data?.employees.find(p => p.id === selected) ?? data?.employees[0];
   return <section>
     <h1 className="mb-5">Admin</h1>
-    {notice && <p role="status">{notice}</p>}
-    {error && <p role="alert">{error}</p>}
+    {notice && <p className="notice" role="status">{notice}</p>}
+    {error && <p className="notice" role="alert">{error}</p>}
     {data && <div className="admin-grid">
       <form className="panel wide company" onSubmit={e => save(e, 'company')}>
         <div>
@@ -84,7 +91,7 @@ export function Admin({ today, refresh }: { today: string; refresh: () => Promis
         </div>
         <button className="primary" aria-disabled={busy}>Save settings</button>
       </form>
-      {person && <form className="panel" onSubmit={e => save(e, 'employee')}>
+      {person && <div className="panel"><form className="fields" onSubmit={e => save(e, 'employee')}>
         <h2>Employees ({data.employees.length})</h2>
         <label>Employee<select name="id" value={person.id} onChange={e => select(e.target.value)}>
           {data.employees.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}
@@ -99,7 +106,10 @@ export function Admin({ today, refresh }: { today: string; refresh: () => Promis
           <small>Dates add celebrations to the team calendar. Leave blank to skip.</small>
         </div>
         <button className="primary" aria-disabled={busy}>Save employee</button>
-      </form>}
+      </form>
+        <Grants key={person.id + data.grants.length} data={data} busy={busy} save={change} person={person} today={today}/>
+      </div>}
+      <Locations data={data} busy={busy} save={change}/>
       <form className="panel wide export" onSubmit={download}>
         <div><h2>Export points</h2><small>One row per recognition. Both dates included, in UTC.</small></div>
         <label>From<input required type="date" name="from" defaultValue={today.slice(0, 8) + '01'}/></label>

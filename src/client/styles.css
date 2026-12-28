@@ -119,14 +119,30 @@ input { accent-color: var(--ink) }
 textarea { resize: vertical }
 .admin-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px }
 .admin-grid .panel { display: flex; flex-direction: column; gap: 18px; margin: 0; min-width: 0 }
-.admin-grid .primary { margin-top: auto; align-self: flex-start }
+.admin-grid .primary { align-self: flex-start }
+.export .primary { margin-top: auto }
 .admin-grid .wide { grid-column: 1/-1; flex-direction: row; align-items: center; flex-wrap: wrap }
 .wide div { flex: 1; min-width: 220px }
 .company h2 label { font: inherit }
 .company input { flex: 1 1 260px; min-width: 0; margin: 0 }
 .company .primary { align-self: center; margin: 0 }
+.fields, .grants, .locations form, .editors > div { display: flex; flex-direction: column; gap: 18px }
+.grants { border-top: 1px solid var(--line); padding-top: 18px }
+.grants .secondary { align-self: flex-start }
+.grants li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 0; overflow-wrap: anywhere }
+.grants .link { margin: 0; padding: 6px }
+.admin-grid .locations { grid-column: 1/-1 }
+.locations .tag { margin: 0 }
+.editors { display: grid; grid-template-columns: 1fr 1fr; gap: 28px }
+.table { max-height: 480px; overflow: auto; border: 1px solid var(--line); border-radius: 12px }
+.table table { width: 100%; font-size: .93rem }
+.table th, .table td { padding: 11px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line) }
+.table tr:last-child > * { border-bottom: 0 }
+.table thead th { position: sticky; top: 0; background: #edf6fc }
+@media (max-width: 820px) { .editors { grid-template-columns: minmax(0, 1fr) } }
 [role=alert], [role=status] { padding: 12px; border-radius: 8px; background: #e3f3fc; margin-bottom: 14px }
 [role=alert] { background: #ffe9dc; color: #912e11 }
+.notice { position: sticky; top: 10px; z-index: 2; box-shadow: 0 4px 14px #1e315621 }
 [role=status]:empty { padding: 0; margin: 0 }
 @media (max-width: 1000px) {
   .shell { padding-inline: 20px }

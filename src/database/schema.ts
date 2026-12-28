@@ -1,5 +1,5 @@
 import { sql } from 'drizzle-orm';
-import { boolean, check, date, index, integer, pgTable, text, timestamp, uuid } from 'drizzle-orm/pg-core';
+import { type AnyPgColumn, boolean, check, date, index, integer, pgTable, primaryKey, text, timestamp, uniqueIndex, uuid } from 'drizzle-orm/pg-core';
 
 export const settings = pgTable('settings', {
   id: integer().primaryKey().default(1),
@@ -10,8 +10,22 @@ export const settings = pgTable('settings', {
   managerPoints: integer('manager_points').notNull().default(5000),
 }, t => [check('singleton', sql`${t.id} = 1`)]);
 
-// Work locations exactly as Entra names them.
-export const offices = pgTable('offices', { name: text().primaryKey() });
+// A Site's parent is a Market, and a Market's parent is a Region. Shared Services is one row.
+export const locations = pgTable('locations', {
+  id: uuid().primaryKey(),
+  kind: text({ enum: ['site', 'market', 'region', 'shared'] }).notNull(),
+  name: text().notNull(),
+  parent: uuid().references((): AnyPgColumn => locations.id),
+}, t => [
+  check('known_kind', sql`${t.kind} in ('site', 'market', 'region', 'shared')`),
+  uniqueIndex('location_name').on(t.kind, sql`lower(${t.name})`),
+]);
+
+// Work locations exactly as Entra names them. An administrator connects each to a Site or Shared Services.
+export const offices = pgTable('offices', {
+  name: text().primaryKey(),
+  location: uuid().references(() => locations.id),
+});
 
 export const employees = pgTable('employees', {
   id: uuid().primaryKey(),
@@ -22,6 +36,13 @@ export const employees = pgTable('employees', {
   hired: date(),
   office: text().references(() => offices.name), // Null until SCIM supplies one.
 });
+
+// Access beyond a person's home Site.
+export const grants = pgTable('grants', {
+  employee: uuid().notNull().references(() => employees.id),
+  location: uuid().notNull().references(() => locations.id),
+  until: date(), // The last day of access, in UTC.
+}, t => [primaryKey({ columns: [t.employee, t.location] })]);
 
 // Each recognition is its own ledger entry. Values retain their original label.
 export const applause = pgTable('applause', {
