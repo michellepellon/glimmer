@@ -33,6 +33,7 @@ spec. Code comes in later pull requests.
 - [Who can see a recognition](tickets/06-who-can-see.md): the home Sites of the sender and recipient by default, or Everyone if the sender chooses. The composer warns against patient information.
 - [What happens to history when people or Sites move](tickets/07-moves-and-closures.md): recognition stays with the Sites it was sent from and to. A Site takes its history with it when it changes Market.
 - [Who administers a location](tickets/08-administration.md): the same HR administrators as today, with no local ones. They can connect a renamed or misspelled office to an existing Site.
+- [How locations look in the app](tickets/10-screens.md): a menu above the feed, a label on every post, and a composer that names the Sites that will see it.
 
 ## Not yet specified
 

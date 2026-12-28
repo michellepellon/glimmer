@@ -35,7 +35,7 @@ Here it is one change in Admin. The cost is that someone must place each new Sit
 **Renamed or misspelled offices:** an administrator can connect more than one office
 name to the same Site. Decided on 2026-12-28.
 
-**Proposed, not yet confirmed**
+**Unplaced offices and Sites.** Confirmed on 2026-12-28.
 
 - An office that Glimmer does not know gives no Site access and appears in Admin to
   fix. People with a blank office are not synced, so they cannot sign in.
