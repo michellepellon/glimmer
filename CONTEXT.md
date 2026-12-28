@@ -36,5 +36,5 @@ Access to a Location beyond a person's Home Site, given by an administrator. It 
 _Avoid_: Permission, assignment, membership
 
 **Audience**:
-Who can read a recognition. Either Our Sites, meaning the home Sites of the sender and recipient, or Everyone.
+Who can read a recognition. Either Our Sites, meaning the home Sites the sender and recipient had when it was sent, or Everyone.
 _Avoid_: Visibility, scope, channel

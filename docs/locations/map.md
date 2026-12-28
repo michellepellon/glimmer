@@ -31,6 +31,7 @@ spec. Code comes in later pull requests.
 - [Who belongs where](tickets/02-membership.md): one home Site each. Admins grant extra Sites, Markets or Regions, with an optional end date. Shared Services is one group outside the Regions.
 - [Who can recognize whom](tickets/05-who-can-recognize.md): anyone can recognize anyone. The picker shows your own Sites first, and search finds everyone else.
 - [Who can see a recognition](tickets/06-who-can-see.md): the home Sites of the sender and recipient by default, or Everyone if the sender chooses. The composer warns against patient information.
+- [What happens to history when people or Sites move](tickets/07-moves-and-closures.md): recognition stays with the Sites it was sent from and to. A Site takes its history with it when it changes Market.
 
 ## Not yet specified
 
