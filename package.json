@@ -12,7 +12,7 @@
     "dev": "concurrently -k -n api,web \"tsx watch src/server/index.ts\" \"vite\"",
     "build": "tsc --noEmit && tsc -p tsconfig.server.json && vite build",
     "start": "node dist/server/index.js",
-    "test": "vitest run",
+    "test": "vitest run --no-file-parallelism",
     "db:generate": "drizzle-kit generate",
     "typecheck": "tsc --noEmit"
   },

@@ -1,12 +1,13 @@
 import fastify, { LogController, type FastifyRequest } from 'fastify';
 import serve from '@fastify/static';
 import { resolve } from 'node:path';
-import { and, asc, desc, eq, gte, lt, or, sql, sum } from 'drizzle-orm';
+import { and, asc, desc, eq, gte, isNull, lt, or, sql, sum } from 'drizzle-orm';
 import { ZodError } from 'zod';
 import type { PostgresJsDatabase } from 'drizzle-orm/postgres-js';
 import { applause, employees, settings } from '../database/schema.js';
 import type { Dashboard, Limits } from '../shared/model.js';
 import type { identity } from './identity.js';
+import { scim } from './scim.js';
 import { company, configuration, csv, day, monthStart, period, profile, recognition, upcoming } from './rules.js';
 
 class Problem extends Error {
@@ -54,12 +55,13 @@ export function createApp(db: PostgresJsDatabase, auth: ReturnType<typeof identi
     });
     if (adminOnly && !user.admin) throw new Problem(403, 'HR administrator access required.');
     const [employee] = await db.select().from(employees).where(eq(employees.id, user.id));
-    if (!employee && user.admin) {
-      // Bootstrap the first administrator so they can run directory sync.
-      await db.insert(employees).values({ id: user.id, name: user.name }).onConflictDoNothing();
-      return { ...user, manager: false };
+    if (!employee?.active) {
+      // Listed administrators can start before Entra has sent them. After that, Entra decides.
+      if (!user.admin || employee?.office) throw new Problem(403, 'Your account is not active in Glimmer. Ask an administrator.');
+      await db.insert(employees).values({ id: user.id, name: user.name })
+        .onConflictDoUpdate({ target: employees.id, set: { active: true }, setWhere: isNull(employees.office) });
+      return { ...user, manager: employee?.manager ?? false };
     }
-    if (!employee?.active) throw new Problem(403, 'Ask an administrator to sync your account.');
     return { id: employee.id, name: employee.name, admin: user.admin, manager: employee.manager };
   }
 
@@ -137,26 +139,6 @@ export function createApp(db: PostgresJsDatabase, auth: ReturnType<typeof identi
     return { ok: true };
   });
 
-  app.post('/api/admin/sync', async req => {
-    const me = await access(req, true);
-    if (!auth.directory) throw new Problem(400, 'Directory sync requires Entra mode.');
-    const people = await auth.directory().catch(error => {
-      req.log.warn(reason(error), 'Directory sync failed');
-      throw new Problem(502, 'Sync failed. Check Graph permissions and the Entra connection.');
-    });
-    if (!people.some(p => p.id === me.id)) throw new Problem(409, 'Sync stopped. Your account is missing from the directory.');
-    // Fetch all pages first. Preserve HR-managed dates, roles and recognition history.
-    await db.transaction(async tx => {
-      await tx.update(employees).set({ active: false });
-      for (let i = 0; i < people.length; i += 500) {
-        await tx.insert(employees).values(people.slice(i, i + 500)).onConflictDoUpdate({
-          target: employees.id, set: { active: true, name: sql`excluded.name` },
-        });
-      }
-    });
-    return { count: people.length };
-  });
-
   app.get('/api/admin/export', async (req, reply) => {
     await access(req, true);
     const { from, to } = period.parse(req.query);
@@ -170,6 +152,7 @@ export function createApp(db: PostgresJsDatabase, auth: ReturnType<typeof identi
       .send(csv(rows, new Map(names.map(p => [p.id, p.name]))));
   });
 
+  if (auth.scimToken) app.register(scim, { prefix: '/scim', db, token: auth.scimToken });
   if (web) app.register(serve, { root: resolve('dist/client') });
   return app;
 }

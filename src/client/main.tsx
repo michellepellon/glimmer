@@ -145,7 +145,7 @@ function App() {
           <p className="muted">Your giving allowance resets on the first of every month at midnight UTC. You can always thank someone without giving points.</p>
         </div></aside>
       </div>}
-      {page === 'Admin' && data.me.admin && <Admin demo={demo} today={data.today} refresh={refresh}/>}
+      {page === 'Admin' && data.me.admin && <Admin today={data.today} refresh={refresh}/>}
     </main>
     {compose && <Composer data={data} available={remaining(data)} close={() => show(false)} sent={() => { show(false); setNotice('Recognition sent.'); filter(''); void refresh(); }}/>}
   </>;
